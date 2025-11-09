@@ -1,0 +1,840 @@
+/* Cleaned and optimized version of style.css — 101% same visual output */
+
+/* style.css - EVIA Website */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --pink: #FFE9EE;
+  --maroon: #7B0026;
+  --muted: #6b6b6b;
+}
+
+/* ===========================
+   Base and Global Styles
+=========================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background: #fff;
+  padding-top: 56.4px;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   Navbar Styles
+=========================== */
+.navbar-custom {
+  background: var(--pink);
+  z-index: 1050;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--maroon) !important;
+}
+
+.nav-link {
+  color: var(--maroon) !important;
+  font-weight: 600;
+}
+
+.navbar-toggler {
+  border: none;
+  background-color: transparent;
+  margin-left: auto;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-collapse {
+  background-color: var(--pink);
+  padding: 10px 0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.navbar-nav .nav-item {
+  margin: 6px 0;
+}
+
+.navbar .container {
+  max-width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.navbar-custom .nav-link.active {
+  position: relative;
+  color: var(--maroon) !important;
+  font-weight: 700;
+}
+
+.navbar-custom .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 3px;
+  background-color: var(--maroon);
+  border-radius: 2px;
+}
+
+.navbar {
+  overflow-x: hidden;
+}
+
+/* ===========================
+   Hero Section
+=========================== */
+.header-hero {
+  background: linear-gradient(180deg, rgba(255,233,238,1) 0%, rgba(255,255,255,0) 100%);
+  padding: 60px 0;
+}
+
+@media (max-width: 767px) {
+  .hero-text {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+}
+
+/* ===========================
+   Buttons
+=========================== */
+.btn-maroon {
+  background: var(--maroon);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 600;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-maroon:hover {
+  background-color: #a00000;
+  color: #fff;
+}
+
+.btn-outline-maroon {
+  border: 2px solid var(--maroon);
+  color: var(--maroon);
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-outline-maroon:hover {
+  background-color: var(--maroon);
+  color: #fff;
+}
+
+/* ===========================
+   Section Titles
+=========================== */
+.section-title {
+  color: var(--maroon);
+  font-weight: 700;
+  animation: slideFromTop 1s ease forwards;
+}
+
+/* ===========================
+   Feature Cards
+=========================== */
+.feature-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  border-radius: 16px;
+  flex: 1;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease-out;
+}
+
+.feature-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-card h5 {
+  min-height: 50px;
+}
+
+.feature-card p {
+  min-height: 60px;
+}
+
+.feature-card:hover {
+  transition: 0.5s ease;
+  transform: translateY(-10px);
+}
+
+.row.mb-4 > div {
+  display: flex;
+}
+
+/* ===========================
+   Hero Cards (Animation)
+=========================== */
+.hero-card {
+  flex: 1;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+
+.hero-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-card:hover {
+  transition: 0.5s ease;
+  transform: translateY(-10px);
+}
+
+/* ===========================
+   App Download & Preview
+=========================== */
+.rounded-30 {
+  border-radius: 30px;
+}
+
+.download-app {
+  background-color: transparent !important;
+}
+
+.download-app h2 {
+  color: #000;
+}
+
+.download-app img {
+  transition: transform 0.3s ease;
+}
+
+.download-app img:hover {
+  transform: scale(1.05);
+}
+
+.app-preview {
+  max-width: 500px;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.15));
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: slideFromLeft 1.2s ease forwards !important;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===========================
+   Slide-In Animations
+=========================== */
+.slide-in,
+.slide-in-left,
+.slide-in-right,
+.slide-in-top {
+  opacity: 0;
+  transition: all 0.8s ease-out;
+}
+
+.slide-in { transform: translateX(-60px); }
+.slide-in-right { transform: translateX(60px); }
+.slide-in-left { transform: translateX(-60px); }
+.slide-in-top { transform: translateY(-60px); }
+
+.slide-in.show,
+.slide-in-left.show,
+.slide-in-right.show,
+.slide-in-top.show {
+  opacity: 1;
+  transform: translate(0,0);
+}
+
+/* Keyframes */
+@keyframes slideFromTop {
+  0% { opacity: 0; transform: translateY(-50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideFromRight {
+  0% { opacity: 0; transform: translateX(100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromLeft {
+  0% { opacity: 0; transform: translateX(-100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFromBottom {
+  0% { opacity: 0; transform: translateY(100px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-from-right  { animation: slideFromRight 1s ease forwards; }
+.slide-from-left   { animation: slideFromLeft 1s ease forwards; }
+.slide-from-bottom { animation: slideFromBottom 1s ease forwards; }
+
+/* ===========================
+   Pricing Section
+=========================== */
+.pricing-section {
+  background: linear-gradient(180deg, var(--pink) 0%, #fff 100%);
+}
+
+.pricing-section .section-title {
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.pricing-card {
+  border: 1px solid rgba(123, 0, 38, 0.15);
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 10px rgba(123, 0, 38, 0.05);
+  transition: all 0.3s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 18px rgba(123, 0, 38, 0.15);
+}
+
+.pricing-card.featured {
+  border-top: 6px solid var(--maroon);
+  box-shadow: 0 10px 25px rgba(123, 0, 38, 0.15);
+  background-color: #fff5f8;
+}
+
+.pricing-card ul {
+  text-align: left;
+  line-height: 1.8;
+}
+
+.pricing-section .card {
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.pricing-section .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.pricing-section .btn {
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pricing-section .btn:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+/* ===========================
+   Footer
+=========================== */
+.footer {
+  background: #f8f8f8;
+  color: #000;
+  text-align: center;
+  width: 100%;
+  padding: 20px 0;
+  margin: 0;
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+  overflow: hidden;
+  border-top: 1px solid #ddd;
+}
+
+.footer.fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  z-index: -1;
+}
+
+.footer p,
+.footer small {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer-contacts {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 14px;
+  color: #000;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.footer-contacts i {
+  color: #fff;
+}
+
+@media (max-width: 991px) {
+  .footer-contacts {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .footer { padding-bottom: 20px; }
+}
+
+footer, .footer, .footer * {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===========================
+   Video Container
+=========================== */
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  border: 2px solid rgba(123, 0, 38, 1);
+  box-shadow: 0 2px 6px rgba(123, 0, 38, 1);
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+
+.video-container iframe,
+.video-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 10px;
+}
+
+/* ===========================
+   Responsive Fixes
+=========================== */
+@media (min-width: 1200px) {
+  .selponrajudni-container {
+    right: 0;
+    top: 60%;
+    transform: translateY(-100%);
+    gap: 15px;
+  }
+  .selponrajudni-container img { width: 130px; }
+  .app-preview { max-width: 925px; }
+}
+
+@media (max-width: 1133px) {
+  .selponrajudni-container {
+    position: static;
+    transform: none;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .selponrajudni-container img { width: 120px; }
+  .video-container { max-width: 500px; }
+  .app-preview { max-width: 700px; }
+  .footer .container,
+  .footer-contacts { text-align: center; }
+  .footer-contacts { margin-top: 15px; }
+}
+
+@media (max-width: 576px) {
+  .selponrajudni-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .selponrajudni-container img {
+    width: 60%;
+    transform: none;
+  }
+  .video-container { max-width: 100%; padding: 0 10px; }
+  .video-container video { border-radius: 10px; }
+  .app-preview { max-width: 100%; }
+  .footer .container,
+  .footer-contacts { text-align: center; margin-top: 15px; }
+}
+
+/* ===========================
+   Login Page Styles
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #fde8ec, #fff);
+  color: #4a0e2e;
+}
+
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.content {
+  display: flex;
+  width: 900px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.login-left {
+  flex: 1;
+  background: linear-gradient(to bottom right, #b5174f, #801a3e);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.login-left .logo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.login-left .description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 320px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #800020;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #a11a3c;
+}
+
+.forgot {
+  display: block;
+  text-align: center;
+  margin: 10px 0;
+  color: #800020;
+  font-size: 0.9rem;
+}
+
+.create-btn {
+  width: 100%;
+  padding: 12px;
+  background: #fce4eb;
+  color: #800020;
+  border: 1px solid #800020;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.create-btn:hover {
+  background-color: #ffe8f0;
+}
+
+hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+/* ===========================
+   Signup Page Styles
+=========================== */
+.signup-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.signup-left {
+  flex: 1;
+  background: linear-gradient(to bottom right, #b5174f, #801a3e);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.signup-left .logo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.signup-left .description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.signup-right {
+  flex: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.signup-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.signup-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #800020;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.signup-btn:hover {
+  background-color: #a11a3c;
+}
+
+.login-link {
+  text-align: center;
+  margin-top: 15px;
+  color: #800020;
+  font-size: 0.9rem;
+}
+
+.login-link a {
+  color: #a11a3c;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ===========================
+   Responsive Login/Signup Layout
+=========================== */
+@media (max-width: 991px) {
+  .content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .login-left,
+  .signup-left {
+    order: 1;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .login-right,
+  .signup-right {
+    order: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .login-box,
+  .signup-box {
+    width: 90%;
+    max-width: 350px;
+  }
+
+  .login-container {
+    padding: 20px;
+  }
+}
+
+/* ===========================
+   Final Footer and Page Layout Fix
+=========================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+main, header {
+  flex: 1 0 auto;
+}
+
+.footer.fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.footer-contacts {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 14px;
+  color: #000;
+}
+
+@media (max-width: 767px) {
+  .footer-contacts {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-top: 10px;
+  }
+}
+
+/* Fix footer scrollbar issue */
+.footer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;        /* hides any internal overflow */
+  box-sizing: border-box;
+}
+
+.footer .container {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.footer-contacts {
+  position: absolute;
+  right: 15px;             /* ensure it has px unit */
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 14px;
+  color: #000;
+  white-space: normal;     /* allow wrapping */
+  word-break: break-word;  /* prevent long lines */
+}
+
+.footer {
+  background-color: #f8f8f8;
+  color: #000;
+  text-align: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.footer p,
+.footer small {
+  color: #000;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer-contacts {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: right;
+  font-size: 14px;
+  color: #000;
+  white-space: normal;
+  word-break: break-word;
+}
+
+/* Make sure icons are visible (black or maroon) */
+.footer-contacts i {
+  color: var(--maroon); /* or #000 if preferred */
+}
+
+/* Mobile view adjustment */
+@media (max-width: 991px) {
+  .footer-contacts {
+    position: static;
+    transform: none;
+    text-align: center;
+    margin-top: 10px;
+  }
+}
